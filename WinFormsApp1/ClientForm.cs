@@ -83,6 +83,12 @@ namespace WinFormsApp1
                 MessageBox.Show("Phone must contain only numbers!");
                 return;
             }
+            // Check for unique email
+            if (IsEmailExists(txt_Email.Text))
+            {
+                MessageBox.Show("This email is already registered to another client.");
+                return;
+            }
 
             try
             {
@@ -269,5 +275,23 @@ namespace WinFormsApp1
         {
 
         }
+        private bool IsEmailExists(string email, int currentClientId = 0)
+        {
+            using (SqlConnection con = Db.GetConnection())
+            {
+                con.Open();
+                // If currentClientId > 0, we exclude the current user (used for Updates)
+                string query = "SELECT COUNT(*) FROM Client WHERE Email = @email AND Client_ID != @id";
+                using (SqlCommand cmd = new SqlCommand(query, con))
+                {
+                    cmd.Parameters.AddWithValue("@email", email);
+                    cmd.Parameters.AddWithValue("@id", currentClientId);
+                    int count = (int)cmd.ExecuteScalar();
+                    return count > 0;
+                }
+            }
+        }
     }
+
 }
+

@@ -288,7 +288,7 @@
             Controls.Add(cmbDriver);
             Controls.Add(dgvTrips);
             Name = "TripForm";
-            Text = "TripForm";
+            Text = "Trips Managment";
             ((System.ComponentModel.ISupportInitialize)dgvTrips).EndInit();
             ResumeLayout(false);
             PerformLayout();
