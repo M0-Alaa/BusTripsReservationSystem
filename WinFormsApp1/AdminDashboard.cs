@@ -38,7 +38,9 @@ namespace WinFormsApp1
         //open Reservations tap
         private void btnReservations_Click(object sender, EventArgs e)
         {
-            // fill it like btnClients_Click() for when you finish reservation
+            ReservationForm form = new ReservationForm();
+            form.FormClosed += (s, args) => LoadCounts();
+            form.Show();
         }
 
         //open clints tap
