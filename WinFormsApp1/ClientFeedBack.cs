@@ -5,19 +5,19 @@ using System.Windows.Forms;
 
 namespace WinFormsApp1
 {
-    public partial class FeedbackForm : Form
+    public partial class ClientFeedbackForm : Form
     {
         // Tracking variables for the composite keys
         decimal selectedDriverId = 0;
         decimal selectedClientId = 0;
         decimal selectedTripId = 0;
 
-        public FeedbackForm()
+        public ClientFeedbackForm()
         {
             InitializeComponent();
         }
 
-        private void FeedbackForm_Load(object sender, EventArgs e)
+        private void ClientFeedbackForm_Load(object sender, EventArgs e)
         {
             LoadFeedback();
         }
@@ -37,7 +37,7 @@ namespace WinFormsApp1
                     DataTable dt = new DataTable();
                     da.Fill(dt);
 
-                    dataGridView_Feedback.DataSource = dt;
+                    dataGridView_ClientFeedback.DataSource = dt;
                 }
             }
             catch (Exception ex)
@@ -49,9 +49,9 @@ namespace WinFormsApp1
         private void dataGridView_Feedback_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
             // The new safety check to prevent the DBNull crash
-            if (e.RowIndex >= 0 && !dataGridView_Feedback.Rows[e.RowIndex].IsNewRow)
+            if (e.RowIndex >= 0 && !dataGridView_ClientFeedback.Rows[e.RowIndex].IsNewRow)
             {
-                DataGridViewRow row = dataGridView_Feedback.Rows[e.RowIndex];
+                DataGridViewRow row = dataGridView_ClientFeedback.Rows[e.RowIndex];
 
                 if (row.Cells["Driver_ID"].Value != DBNull.Value && row.Cells["Driver_ID"].Value != null)
                 {

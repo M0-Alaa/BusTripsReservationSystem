@@ -31,19 +31,18 @@
             labFname = new Label();
             labLastName = new Label();
             labEmail = new Label();
-            labPhoneNumber = new Label();
             labMyProfile = new Label();
             labPersonalInformation = new Label();
             textFname = new TextBox();
             textLname = new TextBox();
             textEmail = new TextBox();
-            textPhoneNumber = new TextBox();
-            labLoyaltyStatus = new Label();
             textPoints = new TextBox();
             labPts = new Label();
             butBook = new Button();
             butMyReservations = new Button();
             button1 = new Button();
+            label1 = new Label();
+            btnLogout = new Button();
             SuspendLayout();
             // 
             // labFname
@@ -63,6 +62,7 @@
             labLastName.Size = new Size(63, 15);
             labLastName.TabIndex = 1;
             labLastName.Text = "Last Name";
+            labLastName.Click += labLastName_Click;
             // 
             // labEmail
             // 
@@ -73,16 +73,6 @@
             labEmail.TabIndex = 2;
             labEmail.Text = "Email Address";
             labEmail.Click += label3_Click;
-            // 
-            // labPhoneNumber
-            // 
-            labPhoneNumber.AutoSize = true;
-            labPhoneNumber.Location = new Point(366, 174);
-            labPhoneNumber.Name = "labPhoneNumber";
-            labPhoneNumber.Size = new Size(91, 15);
-            labPhoneNumber.TabIndex = 3;
-            labPhoneNumber.Text = "Phone Number ";
-            labPhoneNumber.Click += label4_Click;
             // 
             // labMyProfile
             // 
@@ -126,27 +116,9 @@
             textEmail.Size = new Size(141, 23);
             textEmail.TabIndex = 8;
             // 
-            // textPhoneNumber
-            // 
-            textPhoneNumber.Location = new Point(366, 214);
-            textPhoneNumber.Name = "textPhoneNumber";
-            textPhoneNumber.Size = new Size(120, 23);
-            textPhoneNumber.TabIndex = 9;
-            // 
-            // labLoyaltyStatus
-            // 
-            labLoyaltyStatus.AutoSize = true;
-            labLoyaltyStatus.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point);
-            labLoyaltyStatus.Location = new Point(604, 68);
-            labLoyaltyStatus.Name = "labLoyaltyStatus";
-            labLoyaltyStatus.Size = new Size(117, 21);
-            labLoyaltyStatus.TabIndex = 10;
-            labLoyaltyStatus.Text = "Loyalty Status";
-            labLoyaltyStatus.Click += labLoyaltyStatus_Click;
-            // 
             // textPoints
             // 
-            textPoints.Location = new Point(604, 124);
+            textPoints.Location = new Point(366, 214);
             textPoints.Name = "textPoints";
             textPoints.Size = new Size(100, 23);
             textPoints.TabIndex = 12;
@@ -154,7 +126,7 @@
             // labPts
             // 
             labPts.AutoSize = true;
-            labPts.Location = new Point(710, 132);
+            labPts.Location = new Point(472, 217);
             labPts.Name = "labPts";
             labPts.Size = new Size(23, 15);
             labPts.TabIndex = 13;
@@ -187,25 +159,46 @@
             button1.TabIndex = 16;
             button1.Text = "Feedback";
             button1.UseVisualStyleBackColor = true;
+            button1.Click += button1_Click_1;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(366, 174);
+            label1.Name = "label1";
+            label1.Size = new Size(80, 15);
+            label1.TabIndex = 17;
+            label1.Text = "Loyalty Status";
+            label1.Click += label1_Click;
+            // 
+            // btnLogout
+            // 
+            btnLogout.Location = new Point(706, 417);
+            btnLogout.Margin = new Padding(3, 2, 3, 2);
+            btnLogout.Name = "btnLogout";
+            btnLogout.Size = new Size(82, 22);
+            btnLogout.TabIndex = 18;
+            btnLogout.Text = "Logout";
+            btnLogout.UseVisualStyleBackColor = true;
+            btnLogout.Click += btnLogout_Click;
             // 
             // ProfileForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(btnLogout);
+            Controls.Add(label1);
             Controls.Add(button1);
             Controls.Add(butMyReservations);
             Controls.Add(butBook);
             Controls.Add(labPts);
             Controls.Add(textPoints);
-            Controls.Add(labLoyaltyStatus);
-            Controls.Add(textPhoneNumber);
             Controls.Add(textEmail);
             Controls.Add(textLname);
             Controls.Add(textFname);
             Controls.Add(labPersonalInformation);
             Controls.Add(labMyProfile);
-            Controls.Add(labPhoneNumber);
             Controls.Add(labEmail);
             Controls.Add(labLastName);
             Controls.Add(labFname);
@@ -221,18 +214,17 @@
         private Label labFname;
         private Label labLastName;
         private Label labEmail;
-        private Label labPhoneNumber;
         private Label labMyProfile;
         private Label labPersonalInformation;
         private TextBox textFname;
         private TextBox textLname;
         private TextBox textEmail;
-        private TextBox textPhoneNumber;
-        private Label labLoyaltyStatus;
         private TextBox textPoints;
         private Label labPts;
         private Button butBook;
         private Button butMyReservations;
         private Button button1;
+        private Label label1;
+        private Button btnLogout;
     }
 }

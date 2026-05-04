@@ -62,7 +62,7 @@ namespace WinFormsApp1
         // open Feedback tab
         private void btnFeedback_Click(object sender, EventArgs e)
         {
-            FeedbackForm form = new FeedbackForm();
+            AdminFeedback form = new AdminFeedback();
             // This ensures the counts update automatically when you close the Feedback form
             form.FormClosed += (s, args) => LoadCounts();
             form.Show();

@@ -80,15 +80,10 @@ namespace WinFormsApp1
 
                         UserSession.CurrentClientId = Convert.ToInt32(reader["Client_ID"]);
 
-                        ShowMessage(
-                            $"Login successful. Current Client ID: {UserSession.CurrentClientId}",
-                            Color.Green
-                        );
-
                         // Later you can open your client dashboard here
-                        // ClientDashboard dashboard = new ClientDashboard();
-                        // dashboard.Show();
-                        // this.Hide();
+                        ProfileForm profile = new ProfileForm();
+                        profile.Show();
+                        this.Hide();
                     }
                     else if (role == "Admin")
                     {
