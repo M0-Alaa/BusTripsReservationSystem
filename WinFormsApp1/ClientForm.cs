@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -57,7 +57,7 @@ namespace WinFormsApp1
             LoadClients();
         }
 
-        // to clear data written
+        // to clear data written after performing an operation
         void ClearFields()
         {
             txt_FirstName.Clear();
@@ -71,88 +71,145 @@ namespace WinFormsApp1
         // add client when Add button clicked
         private void btn_AddClint_Click(object sender, EventArgs e)
         {
-            using (SqlConnection con = Db.GetConnection())
-            {
-                con.Open();
-
-                // 1- add the clint and return of the id
-                string query = @"INSERT INTO Client (Fname, Lname, Email, Loyalty_points)
-                         VALUES (@fname, @lname, @email, @points);
-                         SELECT SCOPE_IDENTITY();";
-
-                SqlCommand cmd = new SqlCommand(query, con);
-
-                cmd.Parameters.AddWithValue("@fname", txt_FirstName.Text);
-                cmd.Parameters.AddWithValue("@lname", txt_LastName.Text);
-                cmd.Parameters.AddWithValue("@email", txt_Email.Text);
-                cmd.Parameters.AddWithValue("@points", nud_LoyaltyPoints.Text);
-
-                int clientId = Convert.ToInt32(cmd.ExecuteScalar());
-
-                // 2. add phone number  
-                string phoneQuery = "INSERT INTO Client_phone_numbers (Client_ID, Phone_number) VALUES (@id, @phone)";
-
-                SqlCommand phoneCmd = new SqlCommand(phoneQuery, con);
-                phoneCmd.Parameters.AddWithValue("@id", clientId);
-                phoneCmd.Parameters.AddWithValue("@phone", txt_phoneNumber.Text);
-
-                phoneCmd.ExecuteNonQuery();
-
-                MessageBox.Show("Client Added Successfully!");
-
-                LoadClients();
-                ClearFields();
-            }
-
-        }
-        // Update data 
-        private void btn_Update_Click(object sender, EventArgs e)
-        {
-            // must chose a row
-            if (selectedId == 0)
-            {
-                MessageBox.Show("Select a client first!");
-                return;
-            }
-            //must fill them
+            // validation
             if (txt_FirstName.Text == "" || txt_Email.Text == "")
             {
                 MessageBox.Show("Please fill required fields!");
                 return;
             }
-            //updating
-            using (SqlConnection con = Db.GetConnection())
-            {
-                con.Open();
 
-                string query = @"UPDATE Client 
+            if (!txt_phoneNumber.Text.All(char.IsDigit))
+            {
+                MessageBox.Show("Phone must contain only numbers!");
+                return;
+            }
+
+            try
+            {
+                using (SqlConnection con = Db.GetConnection())
+                {
+                    con.Open();
+
+                    // 1. Insert Client
+                    string query = @"INSERT INTO Client (Fname, Lname, Email, Loyalty_points)
+                             VALUES (@fname, @lname, @email, @points);
+                             SELECT SCOPE_IDENTITY();";
+
+                    SqlCommand cmd = new SqlCommand(query, con);
+
+                    cmd.Parameters.AddWithValue("@fname", txt_FirstName.Text);
+                    cmd.Parameters.AddWithValue("@lname", txt_LastName.Text);
+                    cmd.Parameters.AddWithValue("@email", txt_Email.Text);
+                    cmd.Parameters.AddWithValue("@points", nud_LoyaltyPoints.Value);
+
+                    object result = cmd.ExecuteScalar();
+
+                    if (result == null)
+                        throw new Exception("Failed to get Client ID");
+
+                    int clientId = Convert.ToInt32(result);
+
+                    // 2. Insert Phone
+                    string phoneQuery = @"INSERT INTO Client_phone_numbers (Client_ID, Phone_number) 
+                                  VALUES (@id, @phone)";
+
+                    SqlCommand phoneCmd = new SqlCommand(phoneQuery, con);
+                    phoneCmd.Parameters.AddWithValue("@id", clientId);
+                    phoneCmd.Parameters.AddWithValue("@phone", txt_phoneNumber.Text);
+
+                    phoneCmd.ExecuteNonQuery();
+
+                    MessageBox.Show("Client Added Successfully!");
+
+                    LoadClients();
+                    ClearFields();
+                }
+            }
+            catch (SqlException ex)
+            {
+                MessageBox.Show("Database error: " + ex.Message);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error: " + ex.Message);
+            }
+        }
+        // Update data 
+        private void btn_Update_Click(object sender, EventArgs e)
+        {
+            if (selectedId == 0)
+            {
+                MessageBox.Show("Select a client first!");
+                return;
+            }
+
+            if (txt_FirstName.Text == "" || txt_Email.Text == "")
+            {
+                MessageBox.Show("Please fill required fields!");
+                return;
+            }
+
+            if (!txt_phoneNumber.Text.All(char.IsDigit))
+            {
+                MessageBox.Show("Phone must contain only numbers!");
+                return;
+            }
+
+            try
+            {
+                using (SqlConnection con = Db.GetConnection())
+                {
+                    con.Open();
+                    //transaction is needed for consistensy
+                    SqlTransaction transaction = con.BeginTransaction();
+
+                    try
+                    {
+                        string query = @"UPDATE Client 
                                  SET Fname=@fname, Lname=@lname, Email=@email, Loyalty_points=@points
                                  WHERE Client_ID=@id";
 
-                SqlCommand cmd = new SqlCommand(query, con);
+                        SqlCommand cmd = new SqlCommand(query, con, transaction);
 
-                cmd.Parameters.AddWithValue("@fname", txt_FirstName.Text);
-                cmd.Parameters.AddWithValue("@lname", txt_LastName.Text);
-                cmd.Parameters.AddWithValue("@email", txt_Email.Text);
-                cmd.Parameters.AddWithValue("@points", nud_LoyaltyPoints.Text);
-                cmd.Parameters.AddWithValue("@id", selectedId);
+                        cmd.Parameters.AddWithValue("@fname", txt_FirstName.Text);
+                        cmd.Parameters.AddWithValue("@lname", txt_LastName.Text);
+                        cmd.Parameters.AddWithValue("@email", txt_Email.Text);
+                        cmd.Parameters.AddWithValue("@points", nud_LoyaltyPoints.Value);
+                        cmd.Parameters.AddWithValue("@id", selectedId);
 
-                cmd.ExecuteNonQuery();
+                        cmd.ExecuteNonQuery();
 
-                string phoneQuery = @"UPDATE Client_phone_numbers 
+                        string phoneQuery = @"UPDATE Client_phone_numbers 
                                       SET Phone_number=@phone 
                                       WHERE Client_ID=@id";
 
-                SqlCommand phoneCmd = new SqlCommand(phoneQuery, con);
-                phoneCmd.Parameters.AddWithValue("@phone", txt_phoneNumber.Text);
-                phoneCmd.Parameters.AddWithValue("@id", selectedId);
+                        SqlCommand phoneCmd = new SqlCommand(phoneQuery, con, transaction);
+                        phoneCmd.Parameters.AddWithValue("@phone", txt_phoneNumber.Text);
+                        phoneCmd.Parameters.AddWithValue("@id", selectedId);
 
-                phoneCmd.ExecuteNonQuery();
+                        phoneCmd.ExecuteNonQuery();
 
-                MessageBox.Show("Updated!");
+                        transaction.Commit();
 
-                LoadClients();
-                ClearFields();
+                        MessageBox.Show("Updated!");
+
+                        LoadClients();
+                        ClearFields();
+                    }
+                    catch
+                    {
+                        transaction.Rollback();
+                        throw;
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                MessageBox.Show("Database error: " + ex.Message);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error: " + ex.Message);
             }
         }
 
@@ -164,36 +221,53 @@ namespace WinFormsApp1
                 MessageBox.Show("Select a client first!");
                 return;
             }
-            // box appeares to confirm detetion
-            DialogResult result = MessageBox.Show(
-                "Are you sure you want to delete?",
-                "Confirm",
-                MessageBoxButtons.YesNo
-            );
-
-            if (result != DialogResult.Yes)
-                return;
-
-            //deleting
-            using (SqlConnection con = Db.GetConnection())
+            try
             {
-                con.Open();
+                using (SqlConnection con = Db.GetConnection())
+                {
+                    con.Open();
 
-                string phoneQuery = "DELETE FROM Client_phone_numbers WHERE Client_ID=@id";
-                SqlCommand phoneCmd = new SqlCommand(phoneQuery, con);
-                phoneCmd.Parameters.AddWithValue("@id", selectedId);
-                phoneCmd.ExecuteNonQuery();
+                    SqlTransaction transaction = con.BeginTransaction();
 
-                string query = "DELETE FROM Client WHERE Client_ID=@id";
-                SqlCommand cmd = new SqlCommand(query, con);
-                cmd.Parameters.AddWithValue("@id", selectedId);
-                cmd.ExecuteNonQuery();
+                    try
+                    {
+                        string phoneQuery = "DELETE FROM Client_phone_numbers WHERE Client_ID=@id";
+                        SqlCommand phoneCmd = new SqlCommand(phoneQuery, con, transaction);
+                        phoneCmd.Parameters.AddWithValue("@id", selectedId);
+                        phoneCmd.ExecuteNonQuery();
 
-                MessageBox.Show("Deleted!");
+                        string query = "DELETE FROM Client WHERE Client_ID=@id";
+                        SqlCommand cmd = new SqlCommand(query, con, transaction);
+                        cmd.Parameters.AddWithValue("@id", selectedId);
+                        cmd.ExecuteNonQuery();
 
-                LoadClients();
-                ClearFields();
+                        transaction.Commit();
+
+                        MessageBox.Show("Deleted!");
+
+                        LoadClients();
+                        ClearFields();
+                    }
+                    catch
+                    {
+                        transaction.Rollback();
+                        throw;
+                    }
+                }
             }
+            catch (SqlException ex)
+            {
+                MessageBox.Show("Database error: " + ex.Message);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error: " + ex.Message);
+            }
+        }
+
+        private void dataGridView_Clint_CellMouseClick(object sender, DataGridViewCellMouseEventArgs e)
+        {
+
         }
     }
 }
