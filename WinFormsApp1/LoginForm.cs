@@ -94,11 +94,6 @@ namespace WinFormsApp1
                     {
                         UserSession.Clear();
 
-                        ShowMessage(
-                            "Admin login successful.",
-                            Color.Green
-                        );
-
                         AdminDashboard dashboard = new AdminDashboard(this);
                         dashboard.Show();
                         this.Hide();
@@ -151,6 +146,11 @@ namespace WinFormsApp1
         }
 
         private void label3_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void LoginForm_Load(object sender, EventArgs e)
         {
 
         }

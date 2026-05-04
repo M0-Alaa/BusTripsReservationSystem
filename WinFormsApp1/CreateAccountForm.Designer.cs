@@ -192,7 +192,7 @@
             Controls.Add(btnBack);
             Controls.Add(btnCreateAccount);
             Name = "CreateAccountForm";
-            Text = "CreateAccountForm";
+            Text = "Create Account";
             ResumeLayout(false);
             PerformLayout();
         }
