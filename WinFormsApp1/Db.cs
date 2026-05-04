@@ -7,6 +7,7 @@ namespace WinFormsApp1
         private static readonly string ConnectionString = new SqlConnectionStringBuilder
         {
             DataSource = "localhost",
+            //DataSource = "localhost\\MYSQLSERVER",
             InitialCatalog = "BusTripsReservation",
             Encrypt = true,
             TrustServerCertificate = true,

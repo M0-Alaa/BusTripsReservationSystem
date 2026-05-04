@@ -34,6 +34,7 @@
             btnClients = new Button();
             btnTrips = new Button();
             btnReservations = new Button();
+            btnFeedback = new Button(); 
             btnLogout = new Button();
             SuspendLayout();
             // 
@@ -94,11 +95,21 @@
             // 
             btnReservations.Location = new Point(213, 12);
             btnReservations.Name = "btnReservations";
-            btnReservations.Size = new Size(94, 29);
+            btnReservations.Size = new Size(100, 29);
             btnReservations.TabIndex = 5;
             btnReservations.Text = "Reservations";
             btnReservations.UseVisualStyleBackColor = true;
             btnReservations.Click += btnReservations_Click;
+            // 
+            // btnFeedback
+            // 
+            btnFeedback.Location = new Point(320, 12);
+            btnFeedback.Name = "btnFeedback";
+            btnFeedback.Size = new Size(94, 29);
+            btnFeedback.TabIndex = 7;
+            btnFeedback.Text = "Feedback";
+            btnFeedback.UseVisualStyleBackColor = true;
+            btnFeedback.Click += btnFeedback_Click;
             // 
             // btnLogout
             // 
@@ -116,6 +127,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
             Controls.Add(btnLogout);
+            Controls.Add(btnFeedback); 
             Controls.Add(btnReservations);
             Controls.Add(btnTrips);
             Controls.Add(btnClients);
@@ -137,6 +149,7 @@
         private Button btnClients;
         private Button btnTrips;
         private Button btnReservations;
+        private Button btnFeedback; 
         private Button btnLogout;
     }
 }

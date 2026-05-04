@@ -35,7 +35,7 @@ namespace WinFormsApp1
             LoadCounts();
         }
 
-        //open Reservations tap
+        // open Reservations tab
         private void btnReservations_Click(object sender, EventArgs e)
         {
             ReservationForm form = new ReservationForm();
@@ -43,16 +43,15 @@ namespace WinFormsApp1
             form.Show();
         }
 
-        //open clints tap
+        // open Clients tab
         private void btnClients_Click(object sender, EventArgs e)
         {
             ClientForm form = new ClientForm();
             form.FormClosed += (s, args) => LoadCounts();
             form.Show();
-
         }
 
-        //open trips tap
+        // open Trips tab
         private void btnTrips_Click(object sender, EventArgs e)
         {
             TripForm form = new TripForm();
@@ -60,7 +59,16 @@ namespace WinFormsApp1
             form.Show();
         }
 
-        //returns to login page
+        // open Feedback tab
+        private void btnFeedback_Click(object sender, EventArgs e)
+        {
+            FeedbackForm form = new FeedbackForm();
+            // This ensures the counts update automatically when you close the Feedback form
+            form.FormClosed += (s, args) => LoadCounts();
+            form.Show();
+        }
+
+        // returns to login page
         private void btnLogout_Click(object sender, EventArgs e)
         {
             isLoggingOut = true;
@@ -68,27 +76,47 @@ namespace WinFormsApp1
             this.Close();
         }
 
-        //retuns the total number
+        // returns the total numbers
         void LoadCounts()
         {
-            using (SqlConnection con = Db.GetConnection())
+            try
             {
-                con.Open();
+                using (SqlConnection con = Db.GetConnection())
+                {
+                    con.Open();
 
-                // Clients Count
-                SqlCommand cmd1 = new SqlCommand("SELECT COUNT(*) FROM Client", con);
-                int clients = (int)cmd1.ExecuteScalar();
-                lblClientsCount.Text = "Total Clients: " + clients;
+                    // Clients Count
+                    SqlCommand cmd1 = new SqlCommand("SELECT COUNT(*) FROM Client", con);
+                    int clients = (int)cmd1.ExecuteScalar();
+                    lblClientsCount.Text = "Total Clients: " + clients;
 
-                // Trips Count
-                SqlCommand cmd2 = new SqlCommand("SELECT COUNT(*) FROM Trip", con);
-                int trips = (int)cmd2.ExecuteScalar();
-                lblTripsCount.Text = "Total Trips: " + trips;
+                    // Trips Count
+                    SqlCommand cmd2 = new SqlCommand("SELECT COUNT(*) FROM Trip", con);
+                    int trips = (int)cmd2.ExecuteScalar();
+                    lblTripsCount.Text = "Total Trips: " + trips;
 
-                // Reservations Count
-                SqlCommand cmd3 = new SqlCommand("SELECT COUNT(*) FROM Reserve_Trip", con);
-                int reservations = (int)cmd3.ExecuteScalar();
-                lblReservationsCount.Text = "Total Reservations: " + reservations;
+                    // Reservations Count
+                    SqlCommand cmd3 = new SqlCommand("SELECT COUNT(*) FROM Reserve_Trip", con);
+                    int reservations = (int)cmd3.ExecuteScalar();
+                    lblReservationsCount.Text = "Total Reservations: " + reservations;
+
+                    if (this.Controls.ContainsKey("lblFeedbackCount") || this.Controls.Find("lblFeedbackCount", true).Length > 0)
+                    {
+                        SqlCommand cmd4 = new SqlCommand("SELECT COUNT(*) FROM Feedback", con);
+                        int feedback = (int)cmd4.ExecuteScalar();
+
+                        // Find the label safely and update it
+                        var feedbackLabel = this.Controls.Find("lblFeedbackCount", true).FirstOrDefault() as Label;
+                        if (feedbackLabel != null)
+                        {
+                            feedbackLabel.Text = "Total Feedback: " + feedback;
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error loading counts: " + ex.Message);
             }
         }
     }
