@@ -1,4 +1,4 @@
-﻿namespace WinFormsApp1
+namespace WinFormsApp1
 {
     partial class ClientForm
     {
@@ -50,14 +50,20 @@
             // 
             // dataGridView_Clint
             // 
+            dataGridView_Clint.AllowUserToOrderColumns = true;
             dataGridView_Clint.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView_Clint.Location = new Point(13, 172);
             dataGridView_Clint.Name = "dataGridView_Clint";
+            dataGridView_Clint.ReadOnly = true;
             dataGridView_Clint.RowHeadersWidth = 51;
             dataGridView_Clint.RowTemplate.Height = 29;
+            dataGridView_Clint.ShowCellToolTips = false;
+            dataGridView_Clint.ShowEditingIcon = false;
             dataGridView_Clint.Size = new Size(806, 252);
             dataGridView_Clint.TabIndex = 1;
+            dataGridView_Clint.CellClick += dataGridView_Clint_CellContentClick;
             dataGridView_Clint.CellContentClick += dataGridView_Clint_CellContentClick;
+            dataGridView_Clint.CellMouseClick += dataGridView_Clint_CellMouseClick;
             // 
             // panel1
             // 
