@@ -42,9 +42,10 @@
             // 
             // SearchBTN
             // 
-            SearchBTN.Location = new Point(659, 114);
+            SearchBTN.Location = new Point(577, 86);
+            SearchBTN.Margin = new Padding(3, 2, 3, 2);
             SearchBTN.Name = "SearchBTN";
-            SearchBTN.Size = new Size(94, 29);
+            SearchBTN.Size = new Size(82, 22);
             SearchBTN.TabIndex = 0;
             SearchBTN.Text = "Search";
             SearchBTN.UseVisualStyleBackColor = true;
@@ -53,18 +54,19 @@
             // FromCityCB
             // 
             FromCityCB.FormattingEnabled = true;
-            FromCityCB.Location = new Point(116, 69);
+            FromCityCB.Location = new Point(102, 52);
+            FromCityCB.Margin = new Padding(3, 2, 3, 2);
             FromCityCB.Name = "FromCityCB";
-            FromCityCB.Size = new Size(151, 28);
+            FromCityCB.Size = new Size(133, 23);
             FromCityCB.TabIndex = 1;
             FromCityCB.SelectedIndexChanged += comboBox1_SelectedIndexChanged;
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(17, 72);
+            label1.Location = new Point(15, 54);
             label1.Name = "label1";
-            label1.Size = new Size(79, 20);
+            label1.Size = new Size(65, 15);
             label1.TabIndex = 2;
             label1.Text = "From City :";
             label1.Click += label1_Click;
@@ -72,9 +74,9 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(357, 72);
+            label2.Location = new Point(312, 54);
             label2.Name = "label2";
-            label2.Size = new Size(61, 20);
+            label2.Size = new Size(49, 15);
             label2.TabIndex = 4;
             label2.Text = "To City :";
             label2.Click += label2_Click;
@@ -82,54 +84,57 @@
             // ToCityCB
             // 
             ToCityCB.FormattingEnabled = true;
-            ToCityCB.Location = new Point(442, 69);
+            ToCityCB.Location = new Point(387, 52);
+            ToCityCB.Margin = new Padding(3, 2, 3, 2);
             ToCityCB.Name = "ToCityCB";
-            ToCityCB.Size = new Size(151, 28);
+            ToCityCB.Size = new Size(133, 23);
             ToCityCB.TabIndex = 3;
             // 
             // tripSeachDp
             // 
-            tripSeachDp.Location = new Point(17, 113);
+            tripSeachDp.Location = new Point(15, 85);
+            tripSeachDp.Margin = new Padding(3, 2, 3, 2);
             tripSeachDp.Name = "tripSeachDp";
-            tripSeachDp.Size = new Size(250, 27);
+            tripSeachDp.Size = new Size(219, 23);
             tripSeachDp.TabIndex = 5;
             // 
             // label3
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Segoe UI", 14F, FontStyle.Regular, GraphicsUnit.Point);
-            label3.Location = new Point(17, 9);
+            label3.Location = new Point(15, 7);
             label3.Name = "label3";
-            label3.Size = new Size(129, 32);
+            label3.Size = new Size(113, 25);
             label3.TabIndex = 6;
-            label3.Text = "Srech Trips";
+            label3.Text = "Search Trips";
             // 
             // label4
             // 
             label4.AutoSize = true;
             label4.Font = new Font("Segoe UI", 14F, FontStyle.Regular, GraphicsUnit.Point);
-            label4.Location = new Point(17, 186);
+            label4.Location = new Point(15, 140);
             label4.Name = "label4";
-            label4.Size = new Size(166, 32);
+            label4.Size = new Size(133, 25);
             label4.TabIndex = 7;
             label4.Text = "Available Trips";
             // 
             // AvailableTripsTable
             // 
             AvailableTripsTable.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            AvailableTripsTable.Location = new Point(36, 239);
+            AvailableTripsTable.Location = new Point(32, 179);
+            AvailableTripsTable.Margin = new Padding(3, 2, 3, 2);
             AvailableTripsTable.Name = "AvailableTripsTable";
             AvailableTripsTable.RowHeadersWidth = 51;
             AvailableTripsTable.RowTemplate.Height = 29;
-            AvailableTripsTable.Size = new Size(717, 188);
+            AvailableTripsTable.Size = new Size(627, 141);
             AvailableTripsTable.TabIndex = 8;
             AvailableTripsTable.CellContentClick += AvailableTripsTable_CellContentClick;
             // 
             // ClientTripReservation
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(700, 338);
             Controls.Add(AvailableTripsTable);
             Controls.Add(label4);
             Controls.Add(label3);
@@ -139,6 +144,7 @@
             Controls.Add(label1);
             Controls.Add(FromCityCB);
             Controls.Add(SearchBTN);
+            Margin = new Padding(3, 2, 3, 2);
             Name = "ClientTripReservation";
             Text = "ClientTripReservation";
             Load += ClientTripReservation_Load;

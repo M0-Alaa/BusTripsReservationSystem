@@ -24,20 +24,17 @@ namespace WinFormsApp1
             panel1 = new Panel();
             nud_Rate = new NumericUpDown();
             nud_TripId = new NumericUpDown();
-            nud_ClientId = new NumericUpDown();
             nud_DriverId = new NumericUpDown();
             btn_Delete = new Button();
             btn_Update = new Button();
             btn_AddFeedback = new Button();
             label4 = new Label();
             label3 = new Label();
-            label2 = new Label();
             label1 = new Label();
             ((System.ComponentModel.ISupportInitialize)dataGridView_ClientFeedback).BeginInit();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)nud_Rate).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nud_TripId).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)nud_ClientId).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nud_DriverId).BeginInit();
             SuspendLayout();
             // 
@@ -54,21 +51,19 @@ namespace WinFormsApp1
             dataGridView_ClientFeedback.RowTemplate.Height = 29;
             dataGridView_ClientFeedback.Size = new Size(705, 189);
             dataGridView_ClientFeedback.TabIndex = 1;
-            dataGridView_ClientFeedback.CellClick += dataGridView_Feedback_CellContentClick;
+            dataGridView_ClientFeedback.CellClick += dataGridView_ClientFeedback_CellClick;
             dataGridView_ClientFeedback.CellContentClick += dataGridView_Feedback_CellContentClick;
             // 
             // panel1
             // 
             panel1.Controls.Add(nud_Rate);
             panel1.Controls.Add(nud_TripId);
-            panel1.Controls.Add(nud_ClientId);
             panel1.Controls.Add(nud_DriverId);
             panel1.Controls.Add(btn_Delete);
             panel1.Controls.Add(btn_Update);
             panel1.Controls.Add(btn_AddFeedback);
             panel1.Controls.Add(label4);
             panel1.Controls.Add(label3);
-            panel1.Controls.Add(label2);
             panel1.Controls.Add(label1);
             panel1.Location = new Point(11, 8);
             panel1.Margin = new Padding(3, 2, 3, 2);
@@ -78,7 +73,7 @@ namespace WinFormsApp1
             // 
             // nud_Rate
             // 
-            nud_Rate.Location = new Point(416, 38);
+            nud_Rate.Location = new Point(283, 38);
             nud_Rate.Margin = new Padding(3, 2, 3, 2);
             nud_Rate.Maximum = new decimal(new int[] { 5, 0, 0, 0 });
             nud_Rate.Name = "nud_Rate";
@@ -87,21 +82,12 @@ namespace WinFormsApp1
             // 
             // nud_TripId
             // 
-            nud_TripId.Location = new Point(285, 38);
+            nud_TripId.Location = new Point(152, 38);
             nud_TripId.Margin = new Padding(3, 2, 3, 2);
             nud_TripId.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
             nud_TripId.Name = "nud_TripId";
             nud_TripId.Size = new Size(109, 23);
             nud_TripId.TabIndex = 15;
-            // 
-            // nud_ClientId
-            // 
-            nud_ClientId.Location = new Point(151, 38);
-            nud_ClientId.Margin = new Padding(3, 2, 3, 2);
-            nud_ClientId.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
-            nud_ClientId.Name = "nud_ClientId";
-            nud_ClientId.Size = new Size(109, 23);
-            nud_ClientId.TabIndex = 14;
             // 
             // nud_DriverId
             // 
@@ -148,7 +134,7 @@ namespace WinFormsApp1
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(416, 20);
+            label4.Location = new Point(283, 20);
             label4.Name = "label4";
             label4.Size = new Size(30, 15);
             label4.TabIndex = 3;
@@ -157,20 +143,11 @@ namespace WinFormsApp1
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(285, 20);
+            label3.Location = new Point(152, 20);
             label3.Name = "label3";
             label3.Size = new Size(40, 15);
             label3.TabIndex = 2;
             label3.Text = "Trip ID";
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Location = new Point(151, 20);
-            label2.Name = "label2";
-            label2.Size = new Size(52, 15);
-            label2.TabIndex = 1;
-            label2.Text = "Client ID";
             // 
             // label1
             // 
@@ -197,7 +174,6 @@ namespace WinFormsApp1
             panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)nud_Rate).EndInit();
             ((System.ComponentModel.ISupportInitialize)nud_TripId).EndInit();
-            ((System.ComponentModel.ISupportInitialize)nud_ClientId).EndInit();
             ((System.ComponentModel.ISupportInitialize)nud_DriverId).EndInit();
             ResumeLayout(false);
         }
@@ -208,11 +184,9 @@ namespace WinFormsApp1
         private Panel panel1;
         private Label label4;
         private Label label3;
-        private Label label2;
         private Label label1;
         private NumericUpDown nud_Rate;
         private NumericUpDown nud_TripId;
-        private NumericUpDown nud_ClientId;
         private NumericUpDown nud_DriverId;
         private Button btn_Delete;
         private Button btn_Update;

@@ -7,20 +7,57 @@ namespace WinFormsApp1
 {
     public partial class ClientFeedbackForm : Form
     {
-        // Tracking variables for the composite keys
+        private int _clientId;
         decimal selectedDriverId = 0;
-        decimal selectedClientId = 0;
         decimal selectedTripId = 0;
 
-        public ClientFeedbackForm()
+        // Constructor accepting the Client ID
+        public ClientFeedbackForm(int clientId = 0)
         {
             InitializeComponent();
+            // Use the passed ID; if 0, fallback to the session
+            _clientId = (clientId > 0) ? clientId : UserSession.CurrentClientId;
         }
 
         private void ClientFeedbackForm_Load(object sender, EventArgs e)
         {
             LoadFeedback();
         }
+
+        // --- VALIDATION HELPERS ---
+
+        private bool HasReservation(decimal tripId)
+        {
+            using (SqlConnection con = Db.GetConnection())
+            {
+                con.Open();
+                // Check if this client actually booked this trip
+                string query = "SELECT COUNT(*) FROM Reserve_Trip WHERE Client_ID = @cId AND Trip_ID = @tId";
+                using (SqlCommand cmd = new SqlCommand(query, con))
+                {
+                    cmd.Parameters.AddWithValue("@cId", _clientId);
+                    cmd.Parameters.AddWithValue("@tId", tripId);
+                    return (int)cmd.ExecuteScalar() > 0;
+                }
+            }
+        }
+
+        private bool HasAlreadyRated(decimal tripId)
+        {
+            using (SqlConnection con = Db.GetConnection())
+            {
+                con.Open();
+                string query = "SELECT COUNT(*) FROM Feedback WHERE Client_ID = @cId AND Trip_ID = @tId";
+                using (SqlCommand cmd = new SqlCommand(query, con))
+                {
+                    cmd.Parameters.AddWithValue("@cId", _clientId);
+                    cmd.Parameters.AddWithValue("@tId", tripId);
+                    return (int)cmd.ExecuteScalar() > 0;
+                }
+            }
+        }
+
+        // --- CRUD OPERATIONS ---
 
         void LoadFeedback()
         {
@@ -29,63 +66,38 @@ namespace WinFormsApp1
                 using (SqlConnection con = Db.GetConnection())
                 {
                     con.Open();
-
-                    string query = @"SELECT Driver_ID, Client_ID, Trip_ID, Rate 
-                                     FROM Feedback";
+                    // Filter specifically for this client
+                    string query = @"SELECT Driver_ID, Trip_ID, Rate, Client_ID 
+                                     FROM Feedback WHERE Client_ID = @cId";
 
                     SqlDataAdapter da = new SqlDataAdapter(query, con);
+                    da.SelectCommand.Parameters.AddWithValue("@cId", _clientId);
                     DataTable dt = new DataTable();
                     da.Fill(dt);
 
                     dataGridView_ClientFeedback.DataSource = dt;
+
+                    // Hide the Client ID column as requested
+                    if (dataGridView_ClientFeedback.Columns["Client_ID"] != null)
+                        dataGridView_ClientFeedback.Columns["Client_ID"].Visible = false;
                 }
             }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error loading data: " + ex.Message);
-            }
-        }
-
-        private void dataGridView_Feedback_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-            // The new safety check to prevent the DBNull crash
-            if (e.RowIndex >= 0 && !dataGridView_ClientFeedback.Rows[e.RowIndex].IsNewRow)
-            {
-                DataGridViewRow row = dataGridView_ClientFeedback.Rows[e.RowIndex];
-
-                if (row.Cells["Driver_ID"].Value != DBNull.Value && row.Cells["Driver_ID"].Value != null)
-                {
-                    // Save the composite keys
-                    selectedDriverId = Convert.ToDecimal(row.Cells["Driver_ID"].Value);
-                    selectedClientId = Convert.ToDecimal(row.Cells["Client_ID"].Value);
-                    selectedTripId = Convert.ToDecimal(row.Cells["Trip_ID"].Value);
-
-                    // Populate the text boxes
-                    nud_DriverId.Value = selectedDriverId;
-                    nud_ClientId.Value = selectedClientId;
-                    nud_TripId.Value = selectedTripId;
-                    nud_Rate.Value = Convert.ToDecimal(row.Cells["Rate"].Value);
-                }
-            }
-        }
-
-        void ClearFields()
-        {
-            nud_DriverId.Value = 0;
-            nud_ClientId.Value = 0;
-            nud_TripId.Value = 0;
-            nud_Rate.Value = 0;
-
-            selectedDriverId = 0;
-            selectedClientId = 0;
-            selectedTripId = 0;
+            catch (Exception ex) { MessageBox.Show("Error: " + ex.Message); }
         }
 
         private void btn_AddFeedback_Click(object sender, EventArgs e)
         {
-            if (nud_DriverId.Value <= 0 || nud_ClientId.Value <= 0 || nud_TripId.Value <= 0)
+            if (nud_DriverId.Value <= 0 || nud_TripId.Value <= 0) return;
+
+            if (!HasReservation(nud_TripId.Value))
             {
-                MessageBox.Show("Please provide valid IDs!");
+                MessageBox.Show("You can only rate trips you have reserved!");
+                return;
+            }
+
+            if (HasAlreadyRated(nud_TripId.Value))
+            {
+                MessageBox.Show("You have already submitted feedback for this trip.");
                 return;
             }
 
@@ -94,41 +106,51 @@ namespace WinFormsApp1
                 using (SqlConnection con = Db.GetConnection())
                 {
                     con.Open();
-
                     string query = @"INSERT INTO Feedback (Driver_ID, Client_ID, Trip_ID, Rate)
                                      VALUES (@driverId, @clientId, @tripId, @rate)";
 
                     SqlCommand cmd = new SqlCommand(query, con);
-
                     cmd.Parameters.AddWithValue("@driverId", nud_DriverId.Value);
-                    cmd.Parameters.AddWithValue("@clientId", nud_ClientId.Value);
+                    cmd.Parameters.AddWithValue("@clientId", _clientId);
                     cmd.Parameters.AddWithValue("@tripId", nud_TripId.Value);
                     cmd.Parameters.AddWithValue("@rate", nud_Rate.Value);
 
                     cmd.ExecuteNonQuery();
-
-                    MessageBox.Show("Feedback Added Successfully!");
-
+                    MessageBox.Show("Added!");
                     LoadFeedback();
-                    ClearFields();
                 }
             }
-            catch (SqlException ex)
-            {
-                MessageBox.Show("Database error: " + ex.Message);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error: " + ex.Message);
-            }
+            catch (Exception ex) { MessageBox.Show(ex.Message); }
         }
 
+        private void dataGridView_Feedback_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            // Keeping this here to satisfy the designer
+        }
+        // Add your Update and Delete logic here using _clientId for the WHERE clauses
         private void btn_Update_Click(object sender, EventArgs e)
         {
-            if (selectedDriverId == 0 || selectedClientId == 0 || selectedTripId == 0)
+            // 1. Ensure a record is actually selected
+            if (selectedDriverId == 0 || selectedTripId == 0)
             {
-                MessageBox.Show("Select feedback from the list first!");
+                MessageBox.Show("Please select a feedback record from the list first!");
                 return;
+            }
+
+            // 2. If they changed the Trip ID, run our safety checks
+            if (nud_TripId.Value != selectedTripId)
+            {
+                if (!HasReservation(nud_TripId.Value))
+                {
+                    MessageBox.Show("You cannot move feedback to a trip you haven't reserved!");
+                    return;
+                }
+
+                if (HasAlreadyRated(nud_TripId.Value))
+                {
+                    MessageBox.Show("You already have feedback for that trip. Edit that one instead!");
+                    return;
+                }
             }
 
             try
@@ -136,89 +158,93 @@ namespace WinFormsApp1
                 using (SqlConnection con = Db.GetConnection())
                 {
                     con.Open();
-
+                    // We use _clientId from the constructor to ensure they only edit THEIR data
                     string query = @"UPDATE Feedback 
-                                     SET Driver_ID=@newDriverId, Client_ID=@newClientId, Trip_ID=@newTripId, Rate=@rate
-                                     WHERE Driver_ID=@oldDriverId AND Client_ID=@oldClientId AND Trip_ID=@oldTripId";
+                             SET Driver_ID=@newDriver, Trip_ID=@newTrip, Rate=@rate
+                             WHERE Client_ID=@cId AND Driver_ID=@oldDriver AND Trip_ID=@oldTrip";
 
                     SqlCommand cmd = new SqlCommand(query, con);
-
-                    cmd.Parameters.AddWithValue("@newDriverId", nud_DriverId.Value);
-                    cmd.Parameters.AddWithValue("@newClientId", nud_ClientId.Value);
-                    cmd.Parameters.AddWithValue("@newTripId", nud_TripId.Value);
+                    cmd.Parameters.AddWithValue("@newDriver", nud_DriverId.Value);
+                    cmd.Parameters.AddWithValue("@newTrip", nud_TripId.Value);
                     cmd.Parameters.AddWithValue("@rate", nud_Rate.Value);
+                    cmd.Parameters.AddWithValue("@cId", _clientId);
+                    cmd.Parameters.AddWithValue("@oldDriver", selectedDriverId);
+                    cmd.Parameters.AddWithValue("@oldTrip", selectedTripId);
 
-                    cmd.Parameters.AddWithValue("@oldDriverId", selectedDriverId);
-                    cmd.Parameters.AddWithValue("@oldClientId", selectedClientId);
-                    cmd.Parameters.AddWithValue("@oldTripId", selectedTripId);
-
-                    int rowsAffected = cmd.ExecuteNonQuery();
-
-                    if (rowsAffected > 0)
+                    int rows = cmd.ExecuteNonQuery();
+                    if (rows > 0)
                     {
-                        MessageBox.Show("Feedback Updated!");
+                        MessageBox.Show("Feedback updated successfully!");
                         LoadFeedback();
                         ClearFields();
                     }
-                    else
-                    {
-                        MessageBox.Show("Update failed. Could not find the original record.");
-                    }
                 }
             }
-            catch (SqlException ex)
-            {
-                MessageBox.Show("Database error: " + ex.Message);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error: " + ex.Message);
-            }
+            catch (Exception ex) { MessageBox.Show("Update Error: " + ex.Message); }
         }
-
         private void btn_Delete_Click(object sender, EventArgs e)
         {
-            if (selectedDriverId == 0 || selectedClientId == 0 || selectedTripId == 0)
+            if (selectedDriverId == 0 || selectedTripId == 0)
             {
-                MessageBox.Show("Select feedback from the list first!");
+                MessageBox.Show("Select a record to delete first!");
                 return;
             }
 
-            DialogResult dialogResult = MessageBox.Show("Are you sure you want to delete this feedback?", "Confirm Deletion", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
-            if (dialogResult == DialogResult.No)
-            {
-                return;
-            }
+            var confirm = MessageBox.Show("Delete this feedback?", "Confirm", MessageBoxButtons.YesNo);
+            if (confirm == DialogResult.No) return;
 
             try
             {
                 using (SqlConnection con = Db.GetConnection())
                 {
                     con.Open();
-
-                    string query = "DELETE FROM Feedback WHERE Driver_ID=@driverId AND Client_ID=@clientId AND Trip_ID=@tripId";
+                    string query = "DELETE FROM Feedback WHERE Client_ID=@cId AND Driver_ID=@dId AND Trip_ID=@tId";
                     SqlCommand cmd = new SqlCommand(query, con);
-
-                    cmd.Parameters.AddWithValue("@driverId", selectedDriverId);
-                    cmd.Parameters.AddWithValue("@clientId", selectedClientId);
-                    cmd.Parameters.AddWithValue("@tripId", selectedTripId);
+                    cmd.Parameters.AddWithValue("@cId", _clientId);
+                    cmd.Parameters.AddWithValue("@dId", selectedDriverId);
+                    cmd.Parameters.AddWithValue("@tId", selectedTripId);
 
                     cmd.ExecuteNonQuery();
-
-                    MessageBox.Show("Feedback Deleted!");
-
+                    MessageBox.Show("Feedback deleted.");
                     LoadFeedback();
                     ClearFields();
                 }
             }
-            catch (SqlException ex)
+            catch (Exception ex) { MessageBox.Show("Delete Error: " + ex.Message); }
+            
+        }
+        void ClearFields()
+        {
+            // Resets the NumericUpDown controls to 0
+            nud_DriverId.Value = 0;
+            nud_TripId.Value = 0;
+            nud_Rate.Value = 0;
+
+            // Resets our tracking variables so no old record is "selected"
+            selectedDriverId = 0;
+            selectedTripId = 0;
+        }
+        private void dataGridView_ClientFeedback_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            // Check if the user clicked a valid row (not the header or empty space)
+            if (e.RowIndex >= 0 && !dataGridView_ClientFeedback.Rows[e.RowIndex].IsNewRow)
             {
-                MessageBox.Show("Database error: " + ex.Message);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error: " + ex.Message);
+                DataGridViewRow row = dataGridView_ClientFeedback.Rows[e.RowIndex];
+
+                // 1. Capture the IDs into our tracking variables for Update/Delete
+                selectedDriverId = Convert.ToDecimal(row.Cells["Driver_ID"].Value);
+                selectedTripId = Convert.ToDecimal(row.Cells["Trip_ID"].Value);
+
+                // 2. Display the info in the NumericUpDown cells above
+                nud_DriverId.Value = selectedDriverId;
+                nud_TripId.Value = selectedTripId;
+
+                // Note: Client_ID is hidden but we can still pull it if needed
+                // nud_Rate is updated to show the current rating
+                nud_Rate.Value = Convert.ToDecimal(row.Cells["Rate"].Value);
             }
         }
     }
-}
+
+    }
+    

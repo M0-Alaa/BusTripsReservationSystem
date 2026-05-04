@@ -81,8 +81,26 @@ namespace WinFormsApp1
         private void label6_Click(object sender, EventArgs e) { }
         private void label4_Click(object sender, EventArgs e) { }
         private void labLoyaltyStatus_Click(object sender, EventArgs e) { }
-        private void button1_Click(object sender, EventArgs e) { }
-        private void button1_Click_1(object sender, EventArgs e) { }
+        private void button1_Click(object sender, EventArgs e) {
+            try
+            {
+                int client_id = UserSession.CurrentClientId;
+                ClientTripReservation form = new ClientTripReservation(client_id);
+
+                form.Show();
+            }
+            catch (Exception ex) { MessageBox.Show("Error: " + ex.Message); }
+        }
+        private void button1_Click_1(object sender, EventArgs e) {
+            try
+            {
+                int client_id = UserSession.CurrentClientId;
+                ClientFeedbackForm form = new ClientFeedbackForm(client_id);
+
+                form.Show();
+            }
+            catch (Exception ex) { MessageBox.Show("Error: " + ex.Message); }
+        }
         private void labLastName_Click(object sender, EventArgs e) { }
         private void label1_Click(object sender, EventArgs e) { }
 
@@ -104,14 +122,10 @@ namespace WinFormsApp1
 
         private void butMyReservations_Click(object sender, EventArgs e)
         {
-            try
-            {
-                int client_id = UserSession.CurrentClientId;
-                ClientTripReservation form = new ClientTripReservation(client_id);
+            int client_id = UserSession.CurrentClientId;
+            ClientReservation clientReservation = new ClientReservation(client_id);
+            clientReservation.Show();
 
-                form.Show();
-            }
-            catch (Exception ex) { MessageBox.Show("Error: " + ex.Message); }
 
         }
     
