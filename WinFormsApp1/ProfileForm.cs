@@ -101,5 +101,19 @@ namespace WinFormsApp1
             isLoggingOut = true;
             this.Close();
         }
+
+        private void butMyReservations_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                int client_id = UserSession.CurrentClientId;
+                ClientTripReservation form = new ClientTripReservation(client_id);
+
+                form.Show();
+            }
+            catch (Exception ex) { MessageBox.Show("Error: " + ex.Message); }
+
+        }
+    
     }
 }

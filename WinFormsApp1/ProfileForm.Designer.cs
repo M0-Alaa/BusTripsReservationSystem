@@ -48,18 +48,18 @@
             // labFname
             // 
             labFname.AutoSize = true;
-            labFname.Location = new Point(219, 93);
+            labFname.Location = new Point(250, 124);
             labFname.Name = "labFname";
-            labFname.Size = new Size(64, 15);
+            labFname.Size = new Size(80, 20);
             labFname.TabIndex = 0;
             labFname.Text = "First Name";
             // 
             // labLastName
             // 
             labLastName.AutoSize = true;
-            labLastName.Location = new Point(366, 93);
+            labLastName.Location = new Point(418, 124);
             labLastName.Name = "labLastName";
-            labLastName.Size = new Size(63, 15);
+            labLastName.Size = new Size(79, 20);
             labLastName.TabIndex = 1;
             labLastName.Text = "Last Name";
             labLastName.Click += labLastName_Click;
@@ -67,9 +67,9 @@
             // labEmail
             // 
             labEmail.AutoSize = true;
-            labEmail.Location = new Point(219, 174);
+            labEmail.Location = new Point(250, 232);
             labEmail.Name = "labEmail";
-            labEmail.Size = new Size(81, 15);
+            labEmail.Size = new Size(103, 20);
             labEmail.TabIndex = 2;
             labEmail.Text = "Email Address";
             labEmail.Click += label3_Click;
@@ -78,9 +78,9 @@
             // 
             labMyProfile.AutoSize = true;
             labMyProfile.Font = new Font("Segoe UI", 20F, FontStyle.Bold, GraphicsUnit.Point);
-            labMyProfile.Location = new Point(219, 9);
+            labMyProfile.Location = new Point(250, 12);
             labMyProfile.Name = "labMyProfile";
-            labMyProfile.Size = new Size(151, 37);
+            labMyProfile.Size = new Size(186, 46);
             labMyProfile.TabIndex = 4;
             labMyProfile.Text = "My Profile";
             // 
@@ -88,55 +88,60 @@
             // 
             labPersonalInformation.AutoSize = true;
             labPersonalInformation.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point);
-            labPersonalInformation.Location = new Point(219, 57);
+            labPersonalInformation.Location = new Point(250, 76);
             labPersonalInformation.Name = "labPersonalInformation";
-            labPersonalInformation.Size = new Size(176, 21);
+            labPersonalInformation.Size = new Size(217, 28);
             labPersonalInformation.TabIndex = 5;
             labPersonalInformation.Text = "Personal Information ";
             labPersonalInformation.Click += label6_Click;
             // 
             // textFname
             // 
-            textFname.Location = new Point(219, 124);
+            textFname.Location = new Point(250, 165);
+            textFname.Margin = new Padding(3, 4, 3, 4);
             textFname.Name = "textFname";
-            textFname.Size = new Size(100, 23);
+            textFname.Size = new Size(114, 27);
             textFname.TabIndex = 6;
             // 
             // textLname
             // 
-            textLname.Location = new Point(366, 124);
+            textLname.Location = new Point(418, 165);
+            textLname.Margin = new Padding(3, 4, 3, 4);
             textLname.Name = "textLname";
-            textLname.Size = new Size(100, 23);
+            textLname.Size = new Size(114, 27);
             textLname.TabIndex = 7;
             // 
             // textEmail
             // 
-            textEmail.Location = new Point(219, 214);
+            textEmail.Location = new Point(250, 285);
+            textEmail.Margin = new Padding(3, 4, 3, 4);
             textEmail.Name = "textEmail";
-            textEmail.Size = new Size(141, 23);
+            textEmail.Size = new Size(161, 27);
             textEmail.TabIndex = 8;
             // 
             // textPoints
             // 
-            textPoints.Location = new Point(366, 214);
+            textPoints.Location = new Point(418, 285);
+            textPoints.Margin = new Padding(3, 4, 3, 4);
             textPoints.Name = "textPoints";
-            textPoints.Size = new Size(100, 23);
+            textPoints.Size = new Size(114, 27);
             textPoints.TabIndex = 12;
             // 
             // labPts
             // 
             labPts.AutoSize = true;
-            labPts.Location = new Point(472, 217);
+            labPts.Location = new Point(539, 289);
             labPts.Name = "labPts";
-            labPts.Size = new Size(23, 15);
+            labPts.Size = new Size(28, 20);
             labPts.TabIndex = 13;
             labPts.Text = "Pts";
             // 
             // butBook
             // 
-            butBook.Location = new Point(0, 55);
+            butBook.Location = new Point(0, 73);
+            butBook.Margin = new Padding(3, 4, 3, 4);
             butBook.Name = "butBook";
-            butBook.Size = new Size(123, 23);
+            butBook.Size = new Size(141, 31);
             butBook.TabIndex = 14;
             butBook.Text = "Book A Trip ";
             butBook.UseVisualStyleBackColor = true;
@@ -144,18 +149,21 @@
             // 
             // butMyReservations
             // 
-            butMyReservations.Location = new Point(0, 84);
+            butMyReservations.Location = new Point(0, 112);
+            butMyReservations.Margin = new Padding(3, 4, 3, 4);
             butMyReservations.Name = "butMyReservations";
-            butMyReservations.Size = new Size(123, 23);
+            butMyReservations.Size = new Size(141, 31);
             butMyReservations.TabIndex = 15;
             butMyReservations.Text = "My Reservations";
             butMyReservations.UseVisualStyleBackColor = true;
+            butMyReservations.Click += butMyReservations_Click;
             // 
             // button1
             // 
-            button1.Location = new Point(0, 113);
+            button1.Location = new Point(0, 151);
+            button1.Margin = new Padding(3, 4, 3, 4);
             button1.Name = "button1";
-            button1.Size = new Size(123, 23);
+            button1.Size = new Size(141, 31);
             button1.TabIndex = 16;
             button1.Text = "Feedback";
             button1.UseVisualStyleBackColor = true;
@@ -164,19 +172,18 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(366, 174);
+            label1.Location = new Point(418, 232);
             label1.Name = "label1";
-            label1.Size = new Size(80, 15);
+            label1.Size = new Size(100, 20);
             label1.TabIndex = 17;
             label1.Text = "Loyalty Status";
             label1.Click += label1_Click;
             // 
             // btnLogout
             // 
-            btnLogout.Location = new Point(706, 417);
-            btnLogout.Margin = new Padding(3, 2, 3, 2);
+            btnLogout.Location = new Point(807, 556);
             btnLogout.Name = "btnLogout";
-            btnLogout.Size = new Size(82, 22);
+            btnLogout.Size = new Size(94, 29);
             btnLogout.TabIndex = 18;
             btnLogout.Text = "Logout";
             btnLogout.UseVisualStyleBackColor = true;
@@ -184,9 +191,9 @@
             // 
             // ProfileForm
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(914, 600);
             Controls.Add(btnLogout);
             Controls.Add(label1);
             Controls.Add(button1);
@@ -202,6 +209,7 @@
             Controls.Add(labEmail);
             Controls.Add(labLastName);
             Controls.Add(labFname);
+            Margin = new Padding(3, 4, 3, 4);
             Name = "ProfileForm";
             Text = "ProfileForm";
             Load += ProfileForm_Load;
