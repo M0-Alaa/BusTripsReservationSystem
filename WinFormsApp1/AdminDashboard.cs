@@ -13,9 +13,20 @@ namespace WinFormsApp1
 {
     public partial class AdminDashboard : Form
     {
-        public AdminDashboard()
+        private readonly LoginForm _loginForm;
+        private bool isLoggingOut = false;
+
+        public AdminDashboard(LoginForm loginForm)
         {
             InitializeComponent();
+            _loginForm = loginForm;
+            this.FormClosed += (s, args) =>
+            {
+                if (!isLoggingOut)
+                {
+                    Application.Exit();
+                }
+            };
         }
 
         // To load counts
@@ -34,25 +45,25 @@ namespace WinFormsApp1
         private void btnClients_Click(object sender, EventArgs e)
         {
             ClientForm form = new ClientForm();
-            form.Show();
-
             form.FormClosed += (s, args) => LoadCounts();
+            form.Show();
 
         }
 
         //open trips tap
         private void btnTrips_Click(object sender, EventArgs e)
         {
-            // fill it like btnClients_Click() when you finish trip
+            TripForm form = new TripForm();
+            form.FormClosed += (s, args) => LoadCounts();
+            form.Show();
         }
 
         //returns to login page
         private void btnLogout_Click(object sender, EventArgs e)
         {
-            this.Hide();
-
-            LoginForm login = new LoginForm();
-            login.Show();
+            isLoggingOut = true;
+            _loginForm.Show();
+            this.Close();
         }
 
         //retuns the total number

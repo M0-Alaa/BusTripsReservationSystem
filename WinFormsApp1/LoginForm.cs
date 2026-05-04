@@ -52,7 +52,7 @@ namespace WinFormsApp1
         LEFT JOIN Client c ON a.Client_ID = c.Client_ID
         WHERE (a.Username = @username OR c.Email = @username)
           AND a.PasswordHash = @password;
-    ";
+            ";
 
             try
             {
@@ -99,8 +99,7 @@ namespace WinFormsApp1
                             Color.Green
                         );
 
-                        // Later you can open your admin dashboard here
-                        AdminDashboard dashboard = new AdminDashboard();
+                        AdminDashboard dashboard = new AdminDashboard(this);
                         dashboard.Show();
                         this.Hide();
                     }
@@ -129,12 +128,16 @@ namespace WinFormsApp1
             {
                 btnLogin.Enabled = true;
                 btnLogin.Text = "Login";
+                txtUsername.Clear();
+                txtPassword.Clear();
+
             }
         }
 
         private void btnCreateAccount_Click(object sender, EventArgs e)
         {
-
+            CreateAccountForm createAccountForm = new CreateAccountForm();
+            createAccountForm.ShowDialog();
         }
 
         private void txtPassword_TextChanged(object sender, EventArgs e)
