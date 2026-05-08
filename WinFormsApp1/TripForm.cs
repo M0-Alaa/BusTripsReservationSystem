@@ -154,8 +154,37 @@ namespace WinFormsApp1
                 ShowMessage("Base fare must be greater than 0.", Color.Red);
                 return false;
             }
+            if (dtpArrival.Value.TimeOfDay <= dtpDeparture.Value.TimeOfDay)
+            {
+                ShowMessage("Arrival time must be after departure time.", Color.Red);
+                return false;
+            }
 
             return true;
+        }
+
+        private async Task<bool> IsBusOrDriverBusy(SqlConnection conn, int tripIdToIgnore)
+        {
+            SqlCommand cmd = new SqlCommand(
+             @"SELECT COUNT(*)
+             FROM Trip
+             WHERE [Date] = @Date
+             AND Trip_ID <> @Trip_ID
+             AND (Bus_ID = @Bus_ID OR Driver_ID = @Driver_ID)
+             AND @Departure < Arrival
+             AND @Arrival > Departure",
+                conn);
+
+            cmd.Parameters.AddWithValue("@Date", dtpDate.Value.Date);
+            cmd.Parameters.AddWithValue("@Departure", dtpDeparture.Value.TimeOfDay);
+            cmd.Parameters.AddWithValue("@Arrival", dtpArrival.Value.TimeOfDay);
+            cmd.Parameters.AddWithValue("@Bus_ID", Convert.ToInt32(cmbBus.SelectedValue));
+            cmd.Parameters.AddWithValue("@Driver_ID", Convert.ToInt32(cmbDriver.SelectedValue));
+            cmd.Parameters.AddWithValue("@Trip_ID", tripIdToIgnore);
+
+            int count = Convert.ToInt32(await cmd.ExecuteScalarAsync());
+
+            return count > 0;
         }
 
         private async void btnAddTrip_Click(object sender, EventArgs e)
@@ -170,6 +199,12 @@ namespace WinFormsApp1
 
             try
             {
+                if (await IsBusOrDriverBusy(conn, -1))
+                {
+                    ShowMessage("This bus or driver is already assigned to another trip at this time.", Color.Red);
+                    return;
+                }
+
                 SqlCommand addTrip = new SqlCommand(
                     @"INSERT INTO Trip (Trip_Status, Base_Fare, Arrival, Departure, [Date], Bus_ID, Driver_ID, Route_ID)
                       VALUES (@Trip_Status, @Base_Fare, @Arrival, @Departure, @Date, @Bus_ID, @Driver_ID, @Route_ID)", conn);
@@ -203,6 +238,12 @@ namespace WinFormsApp1
 
             try
             {
+                if (await IsBusOrDriverBusy(conn, selectedTripId))
+                {
+                    ShowMessage("This bus or driver is already assigned to another trip at this time.", Color.Red);
+                    return;
+                }
+
                 SqlCommand updTrip = new SqlCommand(
                     @"UPDATE Trip
                           SET 
