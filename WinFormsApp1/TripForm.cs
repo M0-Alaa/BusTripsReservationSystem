@@ -170,7 +170,8 @@ namespace WinFormsApp1
              FROM Trip
              WHERE [Date] = @Date
              AND Trip_ID <> @Trip_ID
-             AND (Bus_ID = @Bus_ID OR Driver_ID = @Driver_ID)
+             AND (Bus_ID = @Bus_ID OR Driver_ID = @Driver_ID),
+             AND Trip_Status <> 'Cancelled'
              AND @Departure < Arrival
              AND @Arrival > Departure",
                 conn);
