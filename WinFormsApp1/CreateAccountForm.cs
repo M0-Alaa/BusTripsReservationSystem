@@ -2,14 +2,16 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.Common;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
+using System.Net.Mail;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
-using System.Windows.Forms;
-using System.Data.SqlClient;
-using System.Data.Common;
 using System.Transactions;
+using System.Windows.Forms;
 
 namespace WinFormsApp1
 {
@@ -44,6 +46,12 @@ namespace WinFormsApp1
                 string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
             {
                 ShowMessage("Please fill in all fields.", Color.Red);
+                return;
+            }
+
+            if (!IsValidPhone(phone))
+            {
+                ShowMessage("Please enter a valid phone number.", Color.Red);
                 return;
             }
 
@@ -103,7 +111,7 @@ namespace WinFormsApp1
 
                 transaction.Commit();
 
-                ShowMessage("Account created successfully!", Color.Green);
+                MessageBox.Show("Account created successfully!");
                 this.Close();
             }
             catch (DbException ex)
@@ -122,6 +130,14 @@ namespace WinFormsApp1
             {
                 btnCreateAccount.Enabled = true;
             }
+        }
+        private bool IsValidPhone(string phone)
+        {
+            // Allows digits, spaces, +, -, and parentheses
+            if (!Regex.IsMatch(phone, @"^\+?[0-9\s\-\(\)]{7,20}$"))
+                return false;
+            int digitCount = phone.Count(char.IsDigit);
+            return digitCount >= 7 && digitCount <= 15;
         }
 
         private void btnBack_Click(object sender, EventArgs e)
